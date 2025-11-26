@@ -1,0 +1,1972 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1e293b">
+  <title>Pakistani Law Management System</title>
+  <link rel="manifest" href="#" id="manifest-placeholder">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+      min-height: 100%;
+      color: #1e293b;
+    }
+
+    .app-container {
+      display: flex;
+      min-height: 100%;
+      width: 100%;
+    }
+
+    .sidebar {
+      width: 35%;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 41, 59, 0.95) 100%);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sidebar::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image: url('https://images.unsplash.com/photo-1479142506502-19b3a3b7ff33?w=800&q=80');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.25;
+      z-index: 0;
+    }
+
+    .sidebar::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect fill="%23b8860b" opacity="0.1" x="0" y="0" width="400" height="400"/><path fill="%23ffffff" opacity="0.05" d="M200 50 L350 200 L200 350 L50 200 Z"/></svg>');
+      background-size: cover;
+    }
+
+    .lawyer-icon {
+      width: 200px;
+      height: 200px;
+      margin-bottom: 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .sidebar-content {
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .sidebar h1 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: #f59e0b;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .sidebar p {
+      font-size: 1rem;
+      color: #cbd5e1;
+      line-height: 1.6;
+    }
+
+    .main-content {
+      flex: 1;
+      padding: 2rem;
+      overflow-y: auto;
+      background: #f8fafc;
+      width: 65%;
+    }
+
+    .header {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      margin-bottom: 2rem;
+    }
+
+    .header h2 {
+      font-size: 2rem;
+      color: #0f172a;
+      margin-bottom: 0.5rem;
+      border-left: 4px solid #f59e0b;
+      padding-left: 1rem;
+    }
+
+    .form-section {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      margin-bottom: 2rem;
+      animation: slideIn 0.3s ease-out;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: #334155;
+      font-size: 0.95rem;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 0.75rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      font-family: inherit;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: #f59e0b;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1);
+    }
+
+    .form-group textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .checkbox-group {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      padding: 0.75rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .checkbox-item:hover {
+      border-color: #f59e0b;
+      background: #fef3c7;
+    }
+
+    .checkbox-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-right: 0.75rem;
+      cursor: pointer;
+    }
+
+    .checkbox-item label {
+      margin: 0;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .radio-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .radio-item {
+      display: flex;
+      align-items: center;
+      padding: 0.5rem 1rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .radio-item:hover {
+      border-color: #f59e0b;
+      background: #fef3c7;
+    }
+
+    .radio-item input[type="radio"] {
+      width: 18px;
+      height: 18px;
+      margin-right: 0.5rem;
+      cursor: pointer;
+    }
+
+    .radio-item label {
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .btn {
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-primary {
+      background: #f59e0b;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #d97706;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4);
+    }
+
+    .btn-secondary {
+      background: #64748b;
+      color: white;
+    }
+
+    .btn-secondary:hover {
+      background: #475569;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(100, 116, 139, 0.4);
+    }
+
+    .btn-success {
+      background: #10b981;
+      color: white;
+    }
+
+    .btn-success:hover {
+      background: #059669;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+    }
+
+    .btn-danger {
+      background: #ef4444;
+      color: white;
+    }
+
+    .btn-danger:hover {
+      background: #dc2626;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+    }
+
+    .button-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+
+    .case-form {
+      display: none;
+      animation: slideIn 0.3s ease-out;
+    }
+
+    .case-form.active {
+      display: block;
+    }
+
+    .saved-files-section {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      margin-bottom: 2rem;
+    }
+
+    .saved-files-section h3 {
+      font-size: 1.5rem;
+      color: #0f172a;
+      margin-bottom: 1.5rem;
+      border-left: 4px solid #10b981;
+      padding-left: 1rem;
+    }
+
+    .file-list {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .file-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .file-item:hover {
+      border-color: #f59e0b;
+      background: #fef3c7;
+    }
+
+    .file-info {
+      flex: 1;
+    }
+
+    .file-title {
+      font-weight: 600;
+      color: #0f172a;
+      margin-bottom: 0.25rem;
+    }
+
+    .file-meta {
+      font-size: 0.875rem;
+      color: #64748b;
+    }
+
+    .file-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .install-prompt {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: white;
+      padding: 1rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .install-prompt.show {
+      display: flex;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: #0f172a;
+      color: white;
+      padding: 1rem 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      display: none;
+      animation: slideUp 0.3s ease-out;
+      z-index: 1000;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .toast.show {
+      display: block;
+    }
+
+    @media (max-width: 768px) {
+      .app-container {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        padding: 1.5rem;
+      }
+
+      .lawyer-icon {
+        width: 150px;
+        height: 150px;
+      }
+
+      .sidebar h1 {
+        font-size: 1.5rem;
+      }
+
+      .main-content {
+        width: 100%;
+        padding: 1rem;
+      }
+
+      .header h2 {
+        font-size: 1.5rem;
+      }
+
+      .checkbox-group {
+        grid-template-columns: 1fr;
+      }
+
+      .button-group {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .file-item {
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .file-actions {
+        width: 100%;
+        justify-content: stretch;
+      }
+
+      .file-actions button {
+        flex: 1;
+      }
+
+      .toast {
+        left: 1rem;
+        right: 1rem;
+        bottom: 1rem;
+      }
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #0f172a;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid #e2e8f0;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+    }
+
+    .login-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+    }
+
+    .login-container {
+      background: white;
+      padding: 3rem;
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+      width: 90%;
+      max-width: 450px;
+      animation: slideIn 0.5s ease-out;
+    }
+
+    .login-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .login-header h1 {
+      font-size: 2rem;
+      color: #0f172a;
+      margin-bottom: 0.5rem;
+    }
+
+    .login-header p {
+      color: #64748b;
+      font-size: 0.95rem;
+    }
+
+    .login-icon {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 1.5rem;
+    }
+
+    .login-form .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .login-form label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: #334155;
+    }
+
+    .login-form input {
+      width: 100%;
+      padding: 0.875rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .login-form input:focus {
+      outline: none;
+      border-color: #f59e0b;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1);
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 1rem;
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 1rem;
+    }
+
+    .login-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.4);
+    }
+
+    .login-error {
+      background: #fee2e2;
+      color: #dc2626;
+      padding: 0.75rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .login-error.show {
+      display: block;
+    }
+
+    .logout-btn {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      z-index: 1000;
+      background: #ef4444;
+      color: white;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+    }
+
+    .logout-btn:hover {
+      background: #dc2626;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(239, 68, 68, 0.4);
+    }
+
+    .add-case-btn {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: white;
+      border: none;
+      font-size: 2rem;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      z-index: 999;
+    }
+
+    .add-case-btn.show {
+      display: flex;
+    }
+
+    .add-case-btn:hover {
+      transform: scale(1.1) rotate(90deg);
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.6);
+    }
+
+    .add-case-btn:active {
+      transform: scale(1.05) rotate(90deg);
+    }
+
+    @media (max-width: 768px) {
+      .add-case-btn {
+        bottom: 1rem;
+        right: 1rem;
+        width: 50px;
+        height: 50px;
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="login-screen" id="loginScreen">
+   <div class="login-container">
+    <div class="login-header">
+     <svg class="login-icon" viewbox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs>
+       <lineargradient id="goldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" style="stop-color:#f59e0b;stop-opacity:1" />
+        <stop offset="100%" style="stop-color:#d97706;stop-opacity:1" />
+       </lineargradient>
+      </defs> <circle cx="50" cy="50" r="48" fill="#0f172a" /> <rect x="30" y="25" width="8" height="35" fill="url(#goldGrad)" rx="2" /> <rect x="46" y="25" width="8" height="35" fill="url(#goldGrad)" rx="2" /> <rect x="62" y="25" width="8" height="35" fill="url(#goldGrad)" rx="2" /> <path d="M20 25 L50 10 L80 25 Z" fill="url(#goldGrad)" /> <rect x="35" y="60" width="30" height="20" fill="url(#goldGrad)" rx="2" /> <rect x="20" y="80" width="60" height="3" fill="#64748b" />
+     </svg>
+     <h1>⚖️ Law Management System</h1>
+     <p>Secure Access Portal</p>
+    </div>
+    <div class="login-error" id="loginError">
+     Invalid username or password
+    </div>
+    <form class="login-form" id="loginForm">
+     <div class="form-group"><label for="loginUsername">Username</label> <input type="text" id="loginUsername" placeholder="Enter your username" required autocomplete="username">
+     </div>
+     <div class="form-group"><label for="loginPassword">Password</label> <input type="password" id="loginPassword" placeholder="Enter your password" required autocomplete="current-password">
+     </div><button type="submit" class="login-btn">🔐 Login</button>
+    </form>
+    <p style="margin-top: 1.5rem; text-align: center; color: #64748b; font-size: 0.85rem;">Demo: Username: <strong>admin</strong> | Password: <strong>admin123</strong></p>
+   </div>
+  </div><button class="logout-btn hidden" id="logoutBtn">🚪 Logout</button> <button class="add-case-btn" id="addCaseBtn" title="Add New Case">+</button>
+  <div class="app-container" id="appContainer" style="display: none;">
+   <aside class="sidebar"><img class="lawyer-icon" src="https://images.unsplash.com/photo-1589391886645-d51941baf7fb?w=400&amp;h=400&amp;fit=crop" alt="Pakistan Supreme Court Building" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" style="object-fit: cover; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.4);">
+    <svg class="lawyer-icon" viewbox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" style="display: none;"><defs>
+      <lineargradient id="goldGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+       <stop offset="0%" style="stop-color:#f59e0b;stop-opacity:1" />
+       <stop offset="100%" style="stop-color:#b45309;stop-opacity:1" />
+      </lineargradient>
+      <lineargradient id="woodGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+       <stop offset="0%" style="stop-color:#78350f;stop-opacity:1" />
+       <stop offset="100%" style="stop-color:#451a03;stop-opacity:1" />
+      </lineargradient>
+     </defs> <!-- Background courtroom --> <rect x="0" y="0" width="400" height="400" fill="#1e293b" /> <!-- Court building columns --> <rect x="50" y="100" width="40" height="180" fill="#94a3b8" rx="5" /> <rect x="155" y="100" width="40" height="180" fill="#94a3b8" rx="5" /> <rect x="260" y="100" width="40" height="180" fill="#94a3b8" rx="5" /> <!-- Column capitals --> <rect x="40" y="90" width="60" height="20" fill="#cbd5e1" rx="3" /> <rect x="145" y="90" width="60" height="20" fill="#cbd5e1" rx="3" /> <rect x="250" y="90" width="60" height="20" fill="#cbd5e1" rx="3" /> <!-- Court roof/pediment --> <path d="M20 100 L175 40 L330 100 Z" fill="#cbd5e1" /> <path d="M30 100 L175 50 L320 100 Z" fill="#e2e8f0" /> <!-- Court entrance --> <rect x="120" y="200" width="110" height="80" fill="#374151" rx="5" /> <rect x="130" y="210" width="90" height="70" fill="#1f2937" rx="3" /> <!-- Steps --> <rect x="100" y="280" width="150" height="8" fill="#64748b" /> <rect x="90" y="288" width="170" height="8" fill="#475569" /> <rect x="80" y="296" width="190" height="8" fill="#334155" /> <!-- Justice Scale (large and centered) --> <g transform="translate(175, 320)"><!-- Scale stand -->
+      <rect x="-3" y="0" width="6" height="60" fill="url(#goldGradient)" rx="2" />
+      <ellipse cx="0" cy="60" rx="15" ry="5" fill="url(#goldGradient)" /> <!-- Scale beam -->
+      <rect x="-50" y="-5" width="100" height="6" fill="url(#goldGradient)" rx="3" /> <!-- Left scale pan -->
+      <line x1="-40" y1="-2" x2="-40" y2="15" stroke="#f59e0b" stroke-width="2" />
+      <ellipse cx="-40" cy="18" rx="15" ry="4" fill="url(#goldGradient)" />
+      <path d="M-55 18 Q-40 25 -25 18 L-25 20 Q-40 27 -55 20 Z" fill="url(#goldGradient)" /> <!-- Right scale pan -->
+      <line x1="40" y1="-2" x2="40" y2="15" stroke="#f59e0b" stroke-width="2" />
+      <ellipse cx="40" cy="18" rx="15" ry="4" fill="url(#goldGradient)" />
+      <path d="M25 18 Q40 25 55 18 L55 20 Q40 27 25 20 Z" fill="url(#goldGradient)" /> <!-- Scale top ornament -->
+      <circle cx="0" cy="-8" r="5" fill="url(#goldGradient)" />
+     </g> <!-- Pakistani flag colors accent --> <rect x="10" y="120" width="15" height="120" fill="#01411C" opacity="0.3" rx="2" /> <circle cx="17.5" cy="160" r="8" fill="#ffffff" opacity="0.4" /> <!-- Judge's gavel --> <g transform="translate(320, 250)">
+      <rect x="0" y="0" width="45" height="12" fill="url(#woodGradient)" rx="6" />
+      <rect x="18" y="8" width="8" height="35" fill="url(#woodGradient)" rx="3" />
+      <ellipse cx="22" cy="43" rx="8" ry="3" fill="#78350f" />
+     </g> <!-- Law book stack --> <g transform="translate(30, 240)">
+      <rect x="0" y="20" width="35" height="8" fill="#7c2d12" rx="1" />
+      <rect x="2" y="21" width="31" height="6" fill="#991b1b" rx="1" />
+      <rect x="0" y="10" width="35" height="8" fill="#1e40af" rx="1" />
+      <rect x="2" y="11" width="31" height="6" fill="#1e3a8a" rx="1" />
+      <rect x="0" y="0" width="35" height="8" fill="#15803d" rx="1" />
+      <rect x="2" y="1" width="31" height="6" fill="#166534" rx="1" />
+     </g> <!-- Decorative stars --> <circle cx="175" cy="25" r="3" fill="#fbbf24" opacity="0.6" /> <circle cx="160" cy="30" r="2" fill="#fbbf24" opacity="0.5" /> <circle cx="190" cy="30" r="2" fill="#fbbf24" opacity="0.5" />
+    </svg>
+    <div class="sidebar-content">
+     <h1 id="lawFirmName">Pakistani Law Firm</h1>
+     <p>Professional Constitutional Law Management System</p>
+     <p style="margin-top: 1rem; font-size: 0.875rem;">⚖️ Justice • Integrity • Excellence</p>
+     <p style="margin-top: 0.5rem; font-size: 0.875rem;">Manage cases efficiently with our comprehensive legal management solution</p>
+    </div>
+   </aside>
+   <main class="main-content">
+    <div class="install-prompt" id="installPrompt"><span>📱 Install this app for quick access on your device!</span> <button class="btn btn-success" id="installBtn">Install</button>
+    </div>
+    <div class="header">
+     <h2 id="systemTitle">Nature of Suit</h2>
+    </div>
+    <div class="form-section">
+     <h3 class="section-title">Client Information</h3>
+     <div class="grid-2">
+      <div class="form-group"><label for="contactName">Contact Name *</label> <input type="text" id="contactName" required placeholder="Enter contact name">
+      </div>
+      <div class="form-group"><label for="email">Email *</label> <input type="email" id="email" required placeholder="Enter email address">
+      </div>
+      <div class="form-group"><label for="address">Address *</label> <input type="text" id="address" required placeholder="Enter address">
+      </div>
+      <div class="form-group"><label for="phone">Phone *</label> <input type="tel" id="phone" required placeholder="Enter phone number">
+      </div>
+      <div class="form-group"><label for="lawyerName">Lawyer Name *</label> <input type="text" id="lawyerName" required placeholder="Enter lawyer name">
+      </div>
+     </div>
+     <div class="form-group"><label>Case Type Categories *</label>
+      <div class="radio-group">
+       <div class="radio-item"><input type="radio" name="caseTypeCategory" id="familyCase" value="family"> <label for="familyCase">Family Cases</label>
+       </div>
+       <div class="radio-item"><input type="radio" name="caseTypeCategory" id="civilCase" value="civil"> <label for="civilCase">Civil Cases</label>
+       </div>
+       <div class="radio-item"><input type="radio" name="caseTypeCategory" id="criminalCase" value="criminal"> <label for="criminalCase">Criminal Cases</label>
+       </div>
+       <div class="radio-item"><input type="radio" name="caseTypeCategory" id="revenueCase" value="revenue"> <label for="revenueCase">Revenue Cases</label>
+       </div>
+       <div class="radio-item"><input type="radio" name="caseTypeCategory" id="otherCase" value="other"> <label for="otherCase">Other Cases</label>
+       </div>
+      </div>
+     </div>
+    </div>
+    <div id="civilCaseForm" class="case-form form-section">
+     <h3 class="section-title">Civil Case Details</h3>
+     <div class="grid-2">
+      <div class="form-group"><label for="civilFilingDate">Filing Date *</label> <input type="date" id="civilFilingDate">
+      </div>
+      <div class="form-group"><label for="civilNextHearingDate">Next Hearing Date *</label> <input type="date" id="civilNextHearingDate">
+      </div>
+      <div class="form-group"><label for="civilCaseNo">Case No *</label> <input type="text" id="civilCaseNo" placeholder="Enter case number">
+      </div>
+      <div class="form-group"><label for="civilCourtNo">Court No *</label> <input type="text" id="civilCourtNo" placeholder="Enter court number">
+      </div>
+      <div class="form-group"><label for="civilPlaintiff">Plaintiff *</label> <input type="text" id="civilPlaintiff" placeholder="Enter plaintiff name">
+      </div>
+      <div class="form-group"><label for="civilDefendant">Defendant *</label> <input type="text" id="civilDefendant" placeholder="Enter defendant name">
+      </div>
+      <div class="form-group"><label for="civilLawyer">Presenting Lawyer *</label> <input type="text" id="civilLawyer" placeholder="Enter lawyer name">
+      </div>
+     </div>
+     <div class="form-group"><label>Case Stage *</label>
+      <div class="radio-group">
+       <div class="radio-item"><input type="radio" name="civilStage" id="civilSummoning" value="Summoning"> <label for="civilSummoning">Summoning</label>
+       </div>
+       <div class="radio-item"><input type="radio" name="civilStage" id="civilEvidence" value="Evidence"> <label for="civilEvidence">Evidence</label>
+       </div>
+       <div class="radio-item"><input type="radio" name="civilStage" id="civilArgument" value="Argument"> <label for="civilArgument">Argument</label>
+       </div>
+       <div class="radio-item"><input type="radio" name="civilStage" id="civilOrderSheet" value="Order Sheet"> <label for="civilOrderSheet">Order Sheet</label>
+       </div>
+       <div class="radio-item"><input type="radio" name="civilStage" id="civilJudgment" value="Judgment"> <label for="civilJudgment">Judgment</label>
+       </div>
+      </div>
+     </div>
+     <div class="form-group"><label for="civilNotes">Notes</label> <textarea id="civilNotes" placeholder="Enter additional notes and details..."></textarea>
+     </div>
+    </div>
+    <div id="criminalCaseForm" class="case-form form-section">
+     <h3 class="section-title">Criminal Case Details</h3>
+     <div class="grid-2">
+      <div class="form-group"><label for="criminalFilingDate">Filing Date *</label> <input type="date" id="criminalFilingDate">
+      </div>
+      <div class="form-group"><label for="criminalNextHearingDate">Next Hearing Date *</label> <input type="date" id="criminalNextHearingDate">
+      </div>
+      <div class="form-group"><label for="criminalFirNo">FIR No *</label> <input type="text" id="criminalFirNo" placeholder="Enter FIR number">
+      </div>
+      <div class="form-group"><label for="criminalPoliceStation">Police Station *</label> <input type="text" id="criminalPoliceStation" placeholder="Enter police station">
+      </div>
+      <div class="form-group"><label for="criminalOffence">Offence *</label> <input type="text" id="criminalOffence" placeholder="Enter offence details">
+      </div>
+      <div class="form-group"><label for="criminalComplainant">Complainant *</label> <input type="text" id="criminalComplainant" placeholder="Enter complainant name">
+      </div>
+      <div class="form-group"><label for="criminalAccused">Accused *</label> <input type="text" id="criminalAccused" placeholder="Enter accused name">
+      </div>
+     </div>
+     <div class="form-group"><label>Case Stage *</label>
+      <div class="radio-group">
+       <div class="radio-item"><input type="radio" name="criminalStage" id="criminalSummoning" value="Summoning"> <label for="criminalSummoning">Summoning</label>
+       </div>
+       <div class="radio-item"><input type="radio" name="criminalStage" id="criminalEvidence" value="Evidence"> <label for="criminalEvidence">Evidence</label>
+       </div>
+       <div class="radio-item"><input type="radio" name="criminalStage" id="criminalArgument" value="Argument"> <label for="criminalArgument">Argument</label>
+       </div>
+       <div class="radio-item"><input type="radio" name="criminalStage" id="criminalInvestigation" value="Investigation"> <label for="criminalInvestigation">Investigation</label>
+       </div>
+       <div class="radio-item"><input type="radio" name="criminalStage" id="criminalChallan" value="Challan"> <label for="criminalChallan">Challan</label>
+       </div>
+      </div>
+     </div>
+     <div class="form-group"><label for="criminalNotes">Notes</label> <textarea id="criminalNotes" placeholder="Enter additional notes and details..."></textarea>
+     </div>
+    </div>
+    <div id="familyCaseForm" class="case-form form-section">
+     <h3 class="section-title">Family Case Details</h3>
+     <div class="grid-2">
+      <div class="form-group"><label for="familyFilingDate">Filing Date *</label> <input type="date" id="familyFilingDate">
+      </div>
+      <div class="form-group"><label for="familyNextHearingDate">Next Hearing Date *</label> <input type="date" id="familyNextHearingDate">
+      </div>
+      <div class="form-group"><label for="familyCaseTitle">Case Title *</label> <input type="text" id="familyCaseTitle" placeholder="Enter case title">
+      </div>
+      <div class="form-group"><label for="familyCaseNo">Case No *</label> <input type="text" id="familyCaseNo" placeholder="Enter case number">
+      </div>
+      <div class="form-group"><label for="familyCourt">Court *</label> <input type="text" id="familyCourt" placeholder="Enter court name">
+      </div>
+      <div class="form-group"><label for="familyOpponent">Opponent *</label> <input type="text" id="familyOpponent" placeholder="Enter opponent name">
+      </div>
+      <div class="form-group"><label for="familyType">Type of Family Case *</label> <input type="text" id="familyType" placeholder="E.g., Divorce, Custody, Maintenance">
+      </div>
+     </div>
+     <div class="form-group"><label>Case Stage *</label>
+      <div class="radio-group">
+       <div class="radio-item"><input type="radio" name="familyStage" id="familySummoning" value="Summoning"> <label for="familySummoning">Summoning</label>
+       </div>
+       <div class="radio-item"><input type="radio" name="familyStage" id="familyEvidence" value="Evidence"> <label for="familyEvidence">Evidence</label>
+       </div>
+       <div class="radio-item"><input type="radio" name="familyStage" id="familyArgument" value="Argument"> <label for="familyArgument">Argument</label>
+       </div>
+       <div class="radio-item"><input type="radio" name="familyStage" id="familyMediation" value="Mediation"> <label for="familyMediation">Mediation</label>
+       </div>
+       <div class="radio-item"><input type="radio" name="familyStage" id="familyJudgment" value="Judgment"> <label for="familyJudgment">Judgment</label>
+       </div>
+      </div>
+     </div>
+     <div class="form-group"><label for="familyNotes">Notes</label> <textarea id="familyNotes" placeholder="Enter additional notes and details..."></textarea>
+     </div>
+    </div>
+    <div id="revenueCaseForm" class="case-form form-section">
+     <h3 class="section-title">Revenue Case Details</h3>
+     <div class="grid-2">
+      <div class="form-group"><label for="revenueFilingDate">Filing Date *</label> <input type="date" id="revenueFilingDate">
+      </div>
+      <div class="form-group"><label for="revenueNextHearingDate">Next Hearing Date *</label> <input type="date" id="revenueNextHearingDate">
+      </div>
+      <div class="form-group"><label for="revenueMutationNo">Mutation No *</label> <input type="text" id="revenueMutationNo" placeholder="Enter mutation number">
+      </div>
+      <div class="form-group"><label for="revenueKhewat">Khewat / Khatooni Numbers *</label> <input type="text" id="revenueKhewat" placeholder="Enter Khewat/Khatooni numbers">
+      </div>
+      <div class="form-group"><label for="revenueMozha">Mozha *</label> <input type="text" id="revenueMozha" placeholder="Enter mozha details">
+      </div>
+      <div class="form-group"><label for="revenueTehsil">Tehsil *</label> <input type="text" id="revenueTehsil" placeholder="Enter tehsil name">
+      </div>
+     </div>
+     <div class="form-group"><label>Case Stage *</label>
+      <div class="radio-group">
+       <div class="radio-item"><input type="radio" name="revenueStage" id="revenueInitial" value="Initial Hearing"> <label for="revenueInitial">Initial Hearing</label>
+       </div>
+       <div class="radio-item"><input type="radio" name="revenueStage" id="revenueEvidence" value="Evidence"> <label for="revenueEvidence">Evidence</label>
+       </div>
+       <div class="radio-item"><input type="radio" name="revenueStage" id="revenueArgument" value="Argument"> <label for="revenueArgument">Argument</label>
+       </div>
+       <div class="radio-item"><input type="radio" name="revenueStage" id="revenueDecision" value="Decision"> <label for="revenueDecision">Decision</label>
+       </div>
+      </div>
+     </div>
+     <div class="form-group"><label for="revenueNotes">Notes</label> <textarea id="revenueNotes" placeholder="Enter additional notes and details..."></textarea>
+     </div>
+    </div>
+    <div id="otherCaseForm" class="case-form form-section">
+     <h3 class="section-title">Other Case Details</h3>
+     <div class="grid-2">
+      <div class="form-group"><label for="otherFilingDate">Filing Date *</label> <input type="date" id="otherFilingDate">
+      </div>
+      <div class="form-group"><label for="otherNextHearingDate">Next Hearing Date *</label> <input type="date" id="otherNextHearingDate">
+      </div>
+      <div class="form-group"><label for="otherCaseName">Case Name *</label> <input type="text" id="otherCaseName" placeholder="Enter case name">
+      </div>
+     </div>
+     <div class="form-group"><label for="otherDescription">Description *</label> <textarea id="otherDescription" placeholder="Enter detailed case description..." style="min-height: 120px;"></textarea>
+     </div>
+     <div class="form-group"><label>Case Stage *</label>
+      <div class="radio-group">
+       <div class="radio-item"><input type="radio" name="otherStage" id="otherInitial" value="Initial"> <label for="otherInitial">Initial</label>
+       </div>
+       <div class="radio-item"><input type="radio" name="otherStage" id="otherInProgress" value="In Progress"> <label for="otherInProgress">In Progress</label>
+       </div>
+       <div class="radio-item"><input type="radio" name="otherStage" id="otherFinal" value="Final"> <label for="otherFinal">Final</label>
+       </div>
+      </div>
+     </div>
+     <div class="form-group"><label for="otherNotes">Notes</label> <textarea id="otherNotes" placeholder="Enter additional notes and details..."></textarea>
+     </div>
+    </div>
+    <div class="form-section">
+     <h3 class="section-title">Additional Information</h3>
+     <div class="form-group"><label for="additionalInfo">Additional Notes &amp; Information</label> <textarea id="additionalInfo" placeholder="Enter any additional information, remarks, or special instructions..." style="min-height: 120px;"></textarea>
+     </div>
+    </div>
+    <div class="form-section">
+     <div class="button-group"><button class="btn btn-primary" id="saveBtn">💾 Save Case</button> <button class="btn btn-secondary" id="savePdfBtn">📄 Save as PDF</button> <button class="btn btn-success" id="saveExcelBtn">📊 Save as Excel</button> <button class="btn" id="saveDriveBtn" style="background: #4285f4; color: white;">☁️ Save to Drive</button> <button class="btn btn-danger" id="clearBtn">🗑️ Clear Form</button>
+     </div>
+    </div>
+    <div class="saved-files-section">
+     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+      <h3 style="margin: 0;">📂 Saved Cases</h3>
+      <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;"><button class="btn btn-secondary" id="exportAllPdfBtn" style="font-size: 0.9rem; padding: 0.5rem 1rem;">📄 Export All (PDF)</button> <button class="btn btn-success" id="exportAllExcelBtn" style="font-size: 0.9rem; padding: 0.5rem 1rem;">📊 Export All (Excel)</button> <button class="btn" id="exportAllDriveBtn" style="background: #4285f4; color: white; font-size: 0.9rem; padding: 0.5rem 1rem;">☁️ Export All (Drive)</button>
+      </div>
+     </div>
+     <div class="file-list" id="fileList"></div>
+    </div>
+    <div class="toast" id="toast"></div>
+   </main>
+  </div>
+  <script>
+    // Login System
+    const DEMO_USERNAME = 'admin';
+    const DEMO_PASSWORD = 'admin123';
+
+    const checkAuth = () => {
+      const isLoggedIn = sessionStorage.getItem('lawSystemAuth') === 'true';
+      if (isLoggedIn) {
+        showApp();
+      } else {
+        showLogin();
+      }
+    };
+
+    const showLogin = () => {
+      const loginScreen = document.getElementById('loginScreen');
+      const appContainer = document.getElementById('appContainer');
+      const logoutBtn = document.getElementById('logoutBtn');
+      
+      if (loginScreen) loginScreen.style.display = 'flex';
+      if (appContainer) appContainer.style.display = 'none';
+      if (logoutBtn) logoutBtn.classList.add('hidden');
+    };
+
+    const showApp = () => {
+      const loginScreen = document.getElementById('loginScreen');
+      const appContainer = document.getElementById('appContainer');
+      const logoutBtn = document.getElementById('logoutBtn');
+      
+      if (loginScreen) loginScreen.style.display = 'none';
+      if (appContainer) appContainer.style.display = 'flex';
+      if (logoutBtn) logoutBtn.classList.remove('hidden');
+      
+      if (db) {
+        loadSavedCases();
+        checkAddButtonVisibility();
+      }
+    };
+
+    const checkAddButtonVisibility = async () => {
+      const addCaseBtn = document.getElementById('addCaseBtn');
+      try {
+        const transaction = db.transaction([STORE_NAME], 'readonly');
+        const objectStore = transaction.objectStore(STORE_NAME);
+        const countRequest = objectStore.count();
+
+        countRequest.onsuccess = () => {
+          if (countRequest.result > 0) {
+            addCaseBtn.classList.add('show');
+          } else {
+            addCaseBtn.classList.remove('show');
+          }
+        };
+      } catch (error) {
+        console.error('Error checking cases:', error);
+      }
+    };
+
+    const handleLogin = (e) => {
+      e.preventDefault();
+      const usernameInput = document.getElementById('loginUsername');
+      const passwordInput = document.getElementById('loginPassword');
+      const errorDiv = document.getElementById('loginError');
+
+      if (!usernameInput || !passwordInput) {
+        console.error('Login inputs not found');
+        return;
+      }
+
+      const username = usernameInput.value.trim();
+      const password = passwordInput.value;
+
+      console.log('Login attempt:', { username, password }); // Debug log
+
+      if (username === DEMO_USERNAME && password === DEMO_PASSWORD) {
+        sessionStorage.setItem('lawSystemAuth', 'true');
+        if (errorDiv) errorDiv.classList.remove('show');
+        
+        const loginForm = document.getElementById('loginForm');
+        if (loginForm) loginForm.reset();
+        
+        showApp();
+        
+        setTimeout(() => {
+          showToast('✅ Login successful! Welcome back.');
+        }, 100);
+      } else {
+        console.log('Invalid credentials'); // Debug log
+        if (errorDiv) {
+          errorDiv.textContent = `Invalid username or password. Try: admin / admin123`;
+          errorDiv.classList.add('show');
+          setTimeout(() => {
+            errorDiv.classList.remove('show');
+          }, 4000);
+        }
+      }
+    };
+
+    const handleLogout = () => {
+      sessionStorage.removeItem('lawSystemAuth');
+      showLogin();
+      setTimeout(() => {
+        showToast('✅ Logged out successfully');
+      }, 100);
+    };
+
+    // Initialize IndexedDB
+    let db;
+    const DB_NAME = 'LawManagementDB';
+    const DB_VERSION = 1;
+    const STORE_NAME = 'cases';
+
+    const initDB = () => {
+      return new Promise((resolve, reject) => {
+        const request = indexedDB.open(DB_NAME, DB_VERSION);
+
+        request.onerror = () => reject(request.error);
+        request.onsuccess = () => {
+          db = request.result;
+          resolve(db);
+        };
+
+        request.onupgradeneeded = (event) => {
+          const db = event.target.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) {
+            const objectStore = db.createObjectStore(STORE_NAME, { keyPath: 'id', autoIncrement: true });
+            objectStore.createIndex('timestamp', 'timestamp', { unique: false });
+            objectStore.createIndex('caseType', 'caseType', { unique: false });
+          }
+        };
+      });
+    };
+
+    // Toast notification
+    const showToast = (message) => {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+    };
+
+    // Case type radio buttons
+    const caseRadios = {
+      family: document.getElementById('familyCase'),
+      civil: document.getElementById('civilCase'),
+      criminal: document.getElementById('criminalCase'),
+      revenue: document.getElementById('revenueCase'),
+      other: document.getElementById('otherCase')
+    };
+
+    const caseForms = {
+      family: document.getElementById('familyCaseForm'),
+      civil: document.getElementById('civilCaseForm'),
+      criminal: document.getElementById('criminalCaseForm'),
+      revenue: document.getElementById('revenueCaseForm'),
+      other: document.getElementById('otherCaseForm')
+    };
+
+    // Toggle case forms based on radio selection
+    Object.keys(caseRadios).forEach(caseType => {
+      caseRadios[caseType].addEventListener('change', (e) => {
+        // Hide all forms first
+        Object.values(caseForms).forEach(form => form.classList.remove('active'));
+        
+        // Show selected form
+        if (e.target.checked) {
+          caseForms[caseType].classList.add('active');
+        }
+      });
+    });
+
+    // Get general information
+    const getGeneralInfo = () => {
+      return {
+        contactName: document.getElementById('contactName').value,
+        email: document.getElementById('email').value,
+        address: document.getElementById('address').value,
+        phone: document.getElementById('phone').value,
+        lawyerName: document.getElementById('lawyerName').value
+      };
+    };
+
+    // Get civil case data
+    const getCivilCaseData = () => {
+      if (!caseRadios.civil.checked) return null;
+      const stage = document.querySelector('input[name="civilStage"]:checked');
+      return {
+        filingDate: document.getElementById('civilFilingDate').value,
+        nextHearingDate: document.getElementById('civilNextHearingDate').value,
+        caseNo: document.getElementById('civilCaseNo').value,
+        courtNo: document.getElementById('civilCourtNo').value,
+        plaintiff: document.getElementById('civilPlaintiff').value,
+        defendant: document.getElementById('civilDefendant').value,
+        presentingLawyer: document.getElementById('civilLawyer').value,
+        stage: stage ? stage.value : '',
+        notes: document.getElementById('civilNotes').value
+      };
+    };
+
+    // Get criminal case data
+    const getCriminalCaseData = () => {
+      if (!caseRadios.criminal.checked) return null;
+      const stage = document.querySelector('input[name="criminalStage"]:checked');
+      return {
+        filingDate: document.getElementById('criminalFilingDate').value,
+        nextHearingDate: document.getElementById('criminalNextHearingDate').value,
+        firNo: document.getElementById('criminalFirNo').value,
+        policeStation: document.getElementById('criminalPoliceStation').value,
+        offence: document.getElementById('criminalOffence').value,
+        complainant: document.getElementById('criminalComplainant').value,
+        accused: document.getElementById('criminalAccused').value,
+        stage: stage ? stage.value : '',
+        notes: document.getElementById('criminalNotes').value
+      };
+    };
+
+    // Get family case data
+    const getFamilyCaseData = () => {
+      if (!caseRadios.family.checked) return null;
+      const stage = document.querySelector('input[name="familyStage"]:checked');
+      return {
+        filingDate: document.getElementById('familyFilingDate').value,
+        nextHearingDate: document.getElementById('familyNextHearingDate').value,
+        caseTitle: document.getElementById('familyCaseTitle').value,
+        caseNo: document.getElementById('familyCaseNo').value,
+        court: document.getElementById('familyCourt').value,
+        opponent: document.getElementById('familyOpponent').value,
+        familyType: document.getElementById('familyType').value,
+        stage: stage ? stage.value : '',
+        notes: document.getElementById('familyNotes').value
+      };
+    };
+
+    // Get revenue case data
+    const getRevenueCaseData = () => {
+      if (!caseRadios.revenue.checked) return null;
+      const stage = document.querySelector('input[name="revenueStage"]:checked');
+      return {
+        filingDate: document.getElementById('revenueFilingDate').value,
+        nextHearingDate: document.getElementById('revenueNextHearingDate').value,
+        mutationNo: document.getElementById('revenueMutationNo').value,
+        khewat: document.getElementById('revenueKhewat').value,
+        mozha: document.getElementById('revenueMozha').value,
+        tehsil: document.getElementById('revenueTehsil').value,
+        stage: stage ? stage.value : '',
+        notes: document.getElementById('revenueNotes').value
+      };
+    };
+
+    // Get other case data
+    const getOtherCaseData = () => {
+      if (!caseRadios.other.checked) return null;
+      const stage = document.querySelector('input[name="otherStage"]:checked');
+      return {
+        filingDate: document.getElementById('otherFilingDate').value,
+        nextHearingDate: document.getElementById('otherNextHearingDate').value,
+        caseName: document.getElementById('otherCaseName').value,
+        description: document.getElementById('otherDescription').value,
+        stage: stage ? stage.value : '',
+        notes: document.getElementById('otherNotes').value
+      };
+    };
+
+    // Save case to IndexedDB
+    const saveCase = async () => {
+      const generalInfo = getGeneralInfo();
+      
+      if (!generalInfo.contactName || !generalInfo.email || !generalInfo.phone) {
+        showToast('❌ Please fill all required general information fields');
+        return;
+      }
+
+      const caseData = {
+        timestamp: new Date().toISOString(),
+        generalInfo: generalInfo,
+        civilCase: getCivilCaseData(),
+        criminalCase: getCriminalCaseData(),
+        familyCase: getFamilyCaseData(),
+        revenueCase: getRevenueCaseData(),
+        otherCase: getOtherCaseData(),
+        additionalInfo: document.getElementById('additionalInfo').value
+      };
+
+      const selectedCase = Object.keys(caseRadios).find(key => caseRadios[key].checked);
+      if (!selectedCase) {
+        showToast('❌ Please select a case type');
+        return;
+      }
+
+      caseData.caseType = selectedCase.charAt(0).toUpperCase() + selectedCase.slice(1) + ' Case';
+
+      try {
+        const transaction = db.transaction([STORE_NAME], 'readwrite');
+        const objectStore = transaction.objectStore(STORE_NAME);
+        const request = objectStore.add(caseData);
+
+        request.onsuccess = () => {
+          showToast('✅ Case saved successfully!');
+          loadSavedCases();
+          checkAddButtonVisibility();
+        };
+
+        request.onerror = () => {
+          showToast('❌ Error saving case');
+        };
+      } catch (error) {
+        showToast('❌ Error saving case: ' + error.message);
+      }
+    };
+
+    // Load saved cases
+    const loadSavedCases = async () => {
+      const fileList = document.getElementById('fileList');
+      fileList.innerHTML = '';
+
+      try {
+        const transaction = db.transaction([STORE_NAME], 'readonly');
+        const objectStore = transaction.objectStore(STORE_NAME);
+        const request = objectStore.openCursor(null, 'prev');
+
+        request.onsuccess = (event) => {
+          const cursor = event.target.result;
+          if (cursor) {
+            const caseData = cursor.value;
+            const fileItem = document.createElement('div');
+            fileItem.className = 'file-item';
+            
+            const date = new Date(caseData.timestamp);
+            const formattedDate = date.toLocaleDateString('en-PK', { 
+              year: 'numeric', 
+              month: 'long', 
+              day: 'numeric',
+              hour: '2-digit',
+              minute: '2-digit'
+            });
+
+            fileItem.innerHTML = `
+              <div class="file-info">
+                <div class="file-title">${caseData.generalInfo.contactName} - ${caseData.caseType}</div>
+                <div class="file-meta">Saved on ${formattedDate}</div>
+              </div>
+              <div class="file-actions">
+                <button class="btn btn-secondary" onclick="viewCase(${caseData.id})">👁️ View</button>
+                <button class="btn btn-danger" onclick="deleteCase(${caseData.id})">🗑️ Delete</button>
+              </div>
+            `;
+            
+            fileList.appendChild(fileItem);
+            cursor.continue();
+          } else if (fileList.children.length === 0) {
+            fileList.innerHTML = '<p style="color: #64748b; text-align: center; padding: 2rem;">No saved cases yet. Start by creating your first case!</p>';
+          }
+        };
+      } catch (error) {
+        showToast('❌ Error loading cases: ' + error.message);
+      }
+    };
+
+    // View case details
+    window.viewCase = async (id) => {
+      try {
+        const transaction = db.transaction([STORE_NAME], 'readonly');
+        const objectStore = transaction.objectStore(STORE_NAME);
+        const request = objectStore.get(id);
+
+        request.onsuccess = () => {
+          const caseData = request.result;
+          if (caseData) {
+            populateForm(caseData);
+            showToast('✅ Case loaded successfully!');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        };
+      } catch (error) {
+        showToast('❌ Error loading case: ' + error.message);
+      }
+    };
+
+    // Populate form with case data
+    const populateForm = (caseData) => {
+      document.getElementById('contactName').value = caseData.generalInfo.contactName || '';
+      document.getElementById('email').value = caseData.generalInfo.email || '';
+      document.getElementById('address').value = caseData.generalInfo.address || '';
+      document.getElementById('phone').value = caseData.generalInfo.phone || '';
+      document.getElementById('lawyerName').value = caseData.generalInfo.lawyerName || '';
+
+      Object.keys(caseRadios).forEach(key => {
+        caseRadios[key].checked = false;
+        caseForms[key].classList.remove('active');
+      });
+
+      if (caseData.civilCase) {
+        caseRadios.civil.checked = true;
+        caseForms.civil.classList.add('active');
+        document.getElementById('civilFilingDate').value = caseData.civilCase.filingDate || '';
+        document.getElementById('civilNextHearingDate').value = caseData.civilCase.nextHearingDate || '';
+        document.getElementById('civilCaseNo').value = caseData.civilCase.caseNo || '';
+        document.getElementById('civilCourtNo').value = caseData.civilCase.courtNo || '';
+        document.getElementById('civilPlaintiff').value = caseData.civilCase.plaintiff || '';
+        document.getElementById('civilDefendant').value = caseData.civilCase.defendant || '';
+        document.getElementById('civilLawyer').value = caseData.civilCase.presentingLawyer || '';
+        document.getElementById('civilNotes').value = caseData.civilCase.notes || '';
+        if (caseData.civilCase.stage) {
+          const radioId = 'civil' + caseData.civilCase.stage.replace(/\s+/g, '');
+          const radio = document.getElementById(radioId);
+          if (radio) radio.checked = true;
+        }
+      }
+
+      if (caseData.criminalCase) {
+        caseRadios.criminal.checked = true;
+        caseForms.criminal.classList.add('active');
+        document.getElementById('criminalFilingDate').value = caseData.criminalCase.filingDate || '';
+        document.getElementById('criminalNextHearingDate').value = caseData.criminalCase.nextHearingDate || '';
+        document.getElementById('criminalFirNo').value = caseData.criminalCase.firNo || '';
+        document.getElementById('criminalPoliceStation').value = caseData.criminalCase.policeStation || '';
+        document.getElementById('criminalOffence').value = caseData.criminalCase.offence || '';
+        document.getElementById('criminalComplainant').value = caseData.criminalCase.complainant || '';
+        document.getElementById('criminalAccused').value = caseData.criminalCase.accused || '';
+        document.getElementById('criminalNotes').value = caseData.criminalCase.notes || '';
+        if (caseData.criminalCase.stage) {
+          const radioId = 'criminal' + caseData.criminalCase.stage.replace(/\s+/g, '');
+          const radio = document.getElementById(radioId);
+          if (radio) radio.checked = true;
+        }
+      }
+
+      if (caseData.familyCase) {
+        caseRadios.family.checked = true;
+        caseForms.family.classList.add('active');
+        document.getElementById('familyFilingDate').value = caseData.familyCase.filingDate || '';
+        document.getElementById('familyNextHearingDate').value = caseData.familyCase.nextHearingDate || '';
+        document.getElementById('familyCaseTitle').value = caseData.familyCase.caseTitle || '';
+        document.getElementById('familyCaseNo').value = caseData.familyCase.caseNo || '';
+        document.getElementById('familyCourt').value = caseData.familyCase.court || '';
+        document.getElementById('familyOpponent').value = caseData.familyCase.opponent || '';
+        document.getElementById('familyType').value = caseData.familyCase.familyType || '';
+        document.getElementById('familyNotes').value = caseData.familyCase.notes || '';
+        if (caseData.familyCase.stage) {
+          const radioId = 'family' + caseData.familyCase.stage.replace(/\s+/g, '');
+          const radio = document.getElementById(radioId);
+          if (radio) radio.checked = true;
+        }
+      }
+
+      if (caseData.revenueCase) {
+        caseRadios.revenue.checked = true;
+        caseForms.revenue.classList.add('active');
+        document.getElementById('revenueFilingDate').value = caseData.revenueCase.filingDate || '';
+        document.getElementById('revenueNextHearingDate').value = caseData.revenueCase.nextHearingDate || '';
+        document.getElementById('revenueMutationNo').value = caseData.revenueCase.mutationNo || '';
+        document.getElementById('revenueKhewat').value = caseData.revenueCase.khewat || '';
+        document.getElementById('revenueMozha').value = caseData.revenueCase.mozha || '';
+        document.getElementById('revenueTehsil').value = caseData.revenueCase.tehsil || '';
+        document.getElementById('revenueNotes').value = caseData.revenueCase.notes || '';
+        if (caseData.revenueCase.stage) {
+          const radioId = 'revenue' + caseData.revenueCase.stage.replace(/\s+/g, '');
+          const radio = document.getElementById(radioId);
+          if (radio) radio.checked = true;
+        }
+      }
+
+      if (caseData.otherCase) {
+        caseRadios.other.checked = true;
+        caseForms.other.classList.add('active');
+        document.getElementById('otherFilingDate').value = caseData.otherCase.filingDate || '';
+        document.getElementById('otherNextHearingDate').value = caseData.otherCase.nextHearingDate || '';
+        document.getElementById('otherCaseName').value = caseData.otherCase.caseName || '';
+        document.getElementById('otherDescription').value = caseData.otherCase.description || '';
+        document.getElementById('otherNotes').value = caseData.otherCase.notes || '';
+        if (caseData.otherCase.stage) {
+          const radioId = 'other' + caseData.otherCase.stage.replace(/\s+/g, '');
+          const radio = document.getElementById(radioId);
+          if (radio) radio.checked = true;
+        }
+      }
+
+      document.getElementById('additionalInfo').value = caseData.additionalInfo || '';
+    };
+
+    // Delete case
+    window.deleteCase = async (id) => {
+      const confirmed = document.createElement('div');
+      confirmed.style.cssText = 'position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.3); z-index: 10000; text-align: center;';
+      confirmed.innerHTML = `
+        <h3 style="margin-bottom: 1rem; color: #0f172a;">Confirm Delete</h3>
+        <p style="margin-bottom: 1.5rem; color: #64748b;">Are you sure you want to delete this case?</p>
+        <button id="confirmYes" class="btn btn-danger" style="margin-right: 0.5rem;">Yes, Delete</button>
+        <button id="confirmNo" class="btn btn-secondary">Cancel</button>
+      `;
+      
+      const overlay = document.createElement('div');
+      overlay.style.cssText = 'position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 9999;';
+      
+      document.body.appendChild(overlay);
+      document.body.appendChild(confirmed);
+
+      document.getElementById('confirmYes').onclick = async () => {
+        try {
+          const transaction = db.transaction([STORE_NAME], 'readwrite');
+          const objectStore = transaction.objectStore(STORE_NAME);
+          const request = objectStore.delete(id);
+
+          request.onsuccess = () => {
+            showToast('✅ Case deleted successfully!');
+            loadSavedCases();
+            checkAddButtonVisibility();
+          };
+        } catch (error) {
+          showToast('❌ Error deleting case: ' + error.message);
+        }
+        document.body.removeChild(overlay);
+        document.body.removeChild(confirmed);
+      };
+
+      document.getElementById('confirmNo').onclick = () => {
+        document.body.removeChild(overlay);
+        document.body.removeChild(confirmed);
+      };
+    };
+
+    // Export to PDF
+    const exportToPDF = () => {
+      const generalInfo = getGeneralInfo();
+      const civilCase = getCivilCaseData();
+      const criminalCase = getCriminalCaseData();
+      const familyCase = getFamilyCaseData();
+      const revenueCase = getRevenueCaseData();
+      const otherCase = getOtherCaseData();
+
+      let pdfContent = `
+Pakistani Constitutional Law Management System
+Nature of Suit
+
+CLIENT INFORMATION
+==================
+Contact Name: ${generalInfo.contactName}
+Email: ${generalInfo.email}
+Address: ${generalInfo.address}
+Phone: ${generalInfo.phone}
+Lawyer Name: ${generalInfo.lawyerName}
+
+`;
+
+      if (civilCase) {
+        pdfContent += `
+CIVIL CASE
+==========
+Filing Date: ${civilCase.filingDate}
+Next Hearing Date: ${civilCase.nextHearingDate}
+Case No: ${civilCase.caseNo}
+Court No: ${civilCase.courtNo}
+Plaintiff: ${civilCase.plaintiff}
+Defendant: ${civilCase.defendant}
+Presenting Lawyer: ${civilCase.presentingLawyer}
+Stage: ${civilCase.stage}
+Notes: ${civilCase.notes}
+
+`;
+      }
+
+      if (criminalCase) {
+        pdfContent += `
+CRIMINAL CASE
+=============
+Filing Date: ${criminalCase.filingDate}
+Next Hearing Date: ${criminalCase.nextHearingDate}
+FIR No: ${criminalCase.firNo}
+Police Station: ${criminalCase.policeStation}
+Offence: ${criminalCase.offence}
+Complainant: ${criminalCase.complainant}
+Accused: ${criminalCase.accused}
+Stage: ${criminalCase.stage}
+Notes: ${criminalCase.notes}
+
+`;
+      }
+
+      if (familyCase) {
+        pdfContent += `
+FAMILY CASE
+===========
+Filing Date: ${familyCase.filingDate}
+Next Hearing Date: ${familyCase.nextHearingDate}
+Case Title: ${familyCase.caseTitle}
+Case No: ${familyCase.caseNo}
+Court: ${familyCase.court}
+Opponent: ${familyCase.opponent}
+Family Type: ${familyCase.familyType}
+Stage: ${familyCase.stage}
+Notes: ${familyCase.notes}
+
+`;
+      }
+
+      if (revenueCase) {
+        pdfContent += `
+REVENUE CASE
+============
+Filing Date: ${revenueCase.filingDate}
+Next Hearing Date: ${revenueCase.nextHearingDate}
+Mutation No: ${revenueCase.mutationNo}
+Khewat/Khatooni: ${revenueCase.khewat}
+Mozha: ${revenueCase.mozha}
+Tehsil: ${revenueCase.tehsil}
+Stage: ${revenueCase.stage}
+Notes: ${revenueCase.notes}
+
+`;
+      }
+
+      if (otherCase) {
+        pdfContent += `
+OTHER CASE
+==========
+Filing Date: ${otherCase.filingDate}
+Next Hearing Date: ${otherCase.nextHearingDate}
+Case Name: ${otherCase.caseName}
+Description: ${otherCase.description}
+Stage: ${otherCase.stage}
+Notes: ${otherCase.notes}
+
+`;
+      }
+
+      const additionalInfo = document.getElementById('additionalInfo').value;
+      if (additionalInfo) {
+        pdfContent += `
+ADDITIONAL INFORMATION
+=====================
+${additionalInfo}
+
+`;
+      }
+
+      const blob = new Blob([pdfContent], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Case_${generalInfo.contactName}_${new Date().toISOString().split('T')[0]}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('✅ PDF exported successfully!');
+    };
+
+    // Export to Excel (CSV format)
+    const exportToExcel = () => {
+      const generalInfo = getGeneralInfo();
+      const civilCase = getCivilCaseData();
+      const criminalCase = getCriminalCaseData();
+      const familyCase = getFamilyCaseData();
+      const revenueCase = getRevenueCaseData();
+      const otherCase = getOtherCaseData();
+
+      let csvContent = 'Pakistani Constitutional Law Management System\n\n';
+      csvContent += 'CLIENT INFORMATION\n';
+      csvContent += 'Field,Value\n';
+      csvContent += `Contact Name,${generalInfo.contactName}\n`;
+      csvContent += `Email,${generalInfo.email}\n`;
+      csvContent += `Address,${generalInfo.address}\n`;
+      csvContent += `Phone,${generalInfo.phone}\n`;
+      csvContent += `Lawyer Name,${generalInfo.lawyerName}\n\n`;
+
+      if (civilCase) {
+        csvContent += 'CIVIL CASE\n';
+        csvContent += 'Field,Value\n';
+        csvContent += `Filing Date,${civilCase.filingDate}\n`;
+        csvContent += `Next Hearing Date,${civilCase.nextHearingDate}\n`;
+        csvContent += `Case No,${civilCase.caseNo}\n`;
+        csvContent += `Court No,${civilCase.courtNo}\n`;
+        csvContent += `Plaintiff,${civilCase.plaintiff}\n`;
+        csvContent += `Defendant,${civilCase.defendant}\n`;
+        csvContent += `Presenting Lawyer,${civilCase.presentingLawyer}\n`;
+        csvContent += `Stage,${civilCase.stage}\n`;
+        csvContent += `Notes,"${civilCase.notes.replace(/"/g, '""')}"\n\n`;
+      }
+
+      if (criminalCase) {
+        csvContent += 'CRIMINAL CASE\n';
+        csvContent += 'Field,Value\n';
+        csvContent += `Filing Date,${criminalCase.filingDate}\n`;
+        csvContent += `Next Hearing Date,${criminalCase.nextHearingDate}\n`;
+        csvContent += `FIR No,${criminalCase.firNo}\n`;
+        csvContent += `Police Station,${criminalCase.policeStation}\n`;
+        csvContent += `Offence,${criminalCase.offence}\n`;
+        csvContent += `Complainant,${criminalCase.complainant}\n`;
+        csvContent += `Accused,${criminalCase.accused}\n`;
+        csvContent += `Stage,${criminalCase.stage}\n`;
+        csvContent += `Notes,"${criminalCase.notes.replace(/"/g, '""')}"\n\n`;
+      }
+
+      if (familyCase) {
+        csvContent += 'FAMILY CASE\n';
+        csvContent += 'Field,Value\n';
+        csvContent += `Filing Date,${familyCase.filingDate}\n`;
+        csvContent += `Next Hearing Date,${familyCase.nextHearingDate}\n`;
+        csvContent += `Case Title,${familyCase.caseTitle}\n`;
+        csvContent += `Case No,${familyCase.caseNo}\n`;
+        csvContent += `Court,${familyCase.court}\n`;
+        csvContent += `Opponent,${familyCase.opponent}\n`;
+        csvContent += `Family Type,${familyCase.familyType}\n`;
+        csvContent += `Stage,${familyCase.stage}\n`;
+        csvContent += `Notes,"${familyCase.notes.replace(/"/g, '""')}"\n\n`;
+      }
+
+      if (revenueCase) {
+        csvContent += 'REVENUE CASE\n';
+        csvContent += 'Field,Value\n';
+        csvContent += `Filing Date,${revenueCase.filingDate}\n`;
+        csvContent += `Next Hearing Date,${revenueCase.nextHearingDate}\n`;
+        csvContent += `Mutation No,${revenueCase.mutationNo}\n`;
+        csvContent += `Khewat/Khatooni,${revenueCase.khewat}\n`;
+        csvContent += `Mozha,${revenueCase.mozha}\n`;
+        csvContent += `Tehsil,${revenueCase.tehsil}\n`;
+        csvContent += `Stage,${revenueCase.stage}\n`;
+        csvContent += `Notes,"${revenueCase.notes.replace(/"/g, '""')}"\n\n`;
+      }
+
+      if (otherCase) {
+        csvContent += 'OTHER CASE\n';
+        csvContent += 'Field,Value\n';
+        csvContent += `Filing Date,${otherCase.filingDate}\n`;
+        csvContent += `Next Hearing Date,${otherCase.nextHearingDate}\n`;
+        csvContent += `Case Name,${otherCase.caseName}\n`;
+        csvContent += `Description,"${otherCase.description.replace(/"/g, '""')}"\n`;
+        csvContent += `Stage,${otherCase.stage}\n`;
+        csvContent += `Notes,"${otherCase.notes.replace(/"/g, '""')}"\n\n`;
+      }
+
+      const additionalInfo = document.getElementById('additionalInfo').value;
+      if (additionalInfo) {
+        csvContent += 'ADDITIONAL INFORMATION\n';
+        csvContent += 'Field,Value\n';
+        csvContent += `Additional Notes,"${additionalInfo.replace(/"/g, '""')}"\n\n`;
+      }
+
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Case_${generalInfo.contactName}_${new Date().toISOString().split('T')[0]}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('✅ Excel exported successfully!');
+    };
+
+    // Clear form
+    const clearForm = () => {
+      const inputs = document.querySelectorAll('input[type="text"], input[type="email"], input[type="tel"], input[type="date"], textarea');
+      inputs.forEach(input => input.value = '');
+      
+      const radios = document.querySelectorAll('input[type="radio"]');
+      radios.forEach(radio => radio.checked = false);
+      
+      Object.values(caseForms).forEach(form => form.classList.remove('active'));
+      
+      showToast('✅ Form cleared successfully!');
+    };
+
+    // Save to Google Drive
+    const saveToDrive = () => {
+      showToast('☁️ Google Drive integration requires authentication. Files saved locally instead.');
+      exportToPDF();
+    };
+
+    // Export all cases to PDF
+    const exportAllPDF = async () => {
+      try {
+        const transaction = db.transaction([STORE_NAME], 'readonly');
+        const objectStore = transaction.objectStore(STORE_NAME);
+        const request = objectStore.getAll();
+
+        request.onsuccess = () => {
+          const allCases = request.result;
+          if (allCases.length === 0) {
+            showToast('❌ No cases to export');
+            return;
+          }
+
+          let allContent = 'Pakistani Constitutional Law Management System\nAll Cases Export\n' + '='.repeat(80) + '\n\n';
+
+          allCases.forEach((caseData, index) => {
+            allContent += `\nCASE ${index + 1}\n` + '-'.repeat(80) + '\n';
+            allContent += `Date: ${new Date(caseData.timestamp).toLocaleDateString('en-PK')}\n\n`;
+            
+            allContent += `CLIENT INFORMATION\n`;
+            allContent += `Contact Name: ${caseData.generalInfo.contactName}\n`;
+            allContent += `Email: ${caseData.generalInfo.email}\n`;
+            allContent += `Phone: ${caseData.generalInfo.phone}\n\n`;
+
+            if (caseData.civilCase) {
+              allContent += `CIVIL CASE\nCase No: ${caseData.civilCase.caseNo}\nPlaintiff: ${caseData.civilCase.plaintiff}\nDefendant: ${caseData.civilCase.defendant}\nStage: ${caseData.civilCase.stage}\n\n`;
+            }
+            if (caseData.criminalCase) {
+              allContent += `CRIMINAL CASE\nFIR No: ${caseData.criminalCase.firNo}\nAccused: ${caseData.criminalCase.accused}\nStage: ${caseData.criminalCase.stage}\n\n`;
+            }
+            if (caseData.familyCase) {
+              allContent += `FAMILY CASE\nCase No: ${caseData.familyCase.caseNo}\nType: ${caseData.familyCase.familyType}\nStage: ${caseData.familyCase.stage}\n\n`;
+            }
+            if (caseData.revenueCase) {
+              allContent += `REVENUE CASE\nMutation No: ${caseData.revenueCase.mutationNo}\nMozha: ${caseData.revenueCase.mozha}\nStage: ${caseData.revenueCase.stage}\n\n`;
+            }
+            if (caseData.otherCase) {
+              allContent += `OTHER CASE\nCase Name: ${caseData.otherCase.caseName}\nStage: ${caseData.otherCase.stage}\n\n`;
+            }
+            if (caseData.additionalInfo) {
+              allContent += `Additional Info: ${caseData.additionalInfo}\n\n`;
+            }
+          });
+
+          const blob = new Blob([allContent], { type: 'text/plain' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `All_Cases_${new Date().toISOString().split('T')[0]}.txt`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast(`✅ Exported ${allCases.length} cases to PDF!`);
+        };
+      } catch (error) {
+        showToast('❌ Error exporting cases: ' + error.message);
+      }
+    };
+
+    // Export all cases to Excel
+    const exportAllExcel = async () => {
+      try {
+        const transaction = db.transaction([STORE_NAME], 'readonly');
+        const objectStore = transaction.objectStore(STORE_NAME);
+        const request = objectStore.getAll();
+
+        request.onsuccess = () => {
+          const allCases = request.result;
+          if (allCases.length === 0) {
+            showToast('❌ No cases to export');
+            return;
+          }
+
+          let csvContent = 'Pakistani Constitutional Law Management System - All Cases\n\n';
+
+          allCases.forEach((caseData, index) => {
+            csvContent += `CASE ${index + 1}\n`;
+            csvContent += `Date,${new Date(caseData.timestamp).toLocaleDateString('en-PK')}\n`;
+            csvContent += `Contact Name,${caseData.generalInfo.contactName}\n`;
+            csvContent += `Email,${caseData.generalInfo.email}\n`;
+            csvContent += `Phone,${caseData.generalInfo.phone}\n`;
+            csvContent += `Case Type,${caseData.caseType}\n`;
+            if (caseData.additionalInfo) {
+              csvContent += `Additional Info,"${caseData.additionalInfo.replace(/"/g, '""')}"\n`;
+            }
+            csvContent += '\n';
+          });
+
+          const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `All_Cases_${new Date().toISOString().split('T')[0]}.csv`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast(`✅ Exported ${allCases.length} cases to Excel!`);
+        };
+      } catch (error) {
+        showToast('❌ Error exporting cases: ' + error.message);
+      }
+    };
+
+    // Export all to Drive
+    const exportAllDrive = () => {
+      showToast('☁️ Google Drive integration requires authentication. Exporting locally instead.');
+      exportAllPDF();
+    };
+
+    // Event listeners
+    document.getElementById('loginForm').addEventListener('submit', handleLogin);
+    document.getElementById('logoutBtn').addEventListener('click', handleLogout);
+    document.getElementById('saveBtn').addEventListener('click', saveCase);
+    document.getElementById('savePdfBtn').addEventListener('click', exportToPDF);
+    document.getElementById('saveExcelBtn').addEventListener('click', exportToExcel);
+    document.getElementById('saveDriveBtn').addEventListener('click', saveToDrive);
+    document.getElementById('clearBtn').addEventListener('click', clearForm);
+    document.getElementById('exportAllPdfBtn').addEventListener('click', exportAllPDF);
+    document.getElementById('exportAllExcelBtn').addEventListener('click', exportAllExcel);
+    document.getElementById('exportAllDriveBtn').addEventListener('click', exportAllDrive);
+    document.getElementById('addCaseBtn').addEventListener('click', () => {
+      clearForm();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast('✨ Ready to add a new case!');
+    });
+
+    // PWA Installation
+    let deferredPrompt;
+    const installPrompt = document.getElementById('installPrompt');
+    const installBtn = document.getElementById('installBtn');
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installPrompt.classList.add('show');
+    });
+
+    installBtn.addEventListener('click', async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        if (outcome === 'accepted') {
+          showToast('✅ App installed successfully!');
+        }
+        deferredPrompt = null;
+        installPrompt.classList.remove('show');
+      }
+    });
+
+    // Create manifest dynamically
+    const manifestData = {
+      name: 'Pakistani Law Management System',
+      short_name: 'Law Manager',
+      description: 'Professional Constitutional Law Management System',
+      start_url: '.',
+      display: 'standalone',
+      background_color: '#1e293b',
+      theme_color: '#1e293b',
+      orientation: 'portrait-primary',
+      icons: [
+        {
+          src: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect fill="%231e293b" width="200" height="200"/><circle cx="100" cy="60" r="30" fill="%23f59e0b"/><rect x="85" y="95" width="30" height="60" fill="%23f59e0b" rx="5"/></svg>',
+          sizes: '192x192',
+          type: 'image/svg+xml'
+        },
+        {
+          src: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect fill="%231e293b" width="512" height="512"/><circle cx="256" cy="150" r="80" fill="%23f59e0b"/><rect x="216" y="240" width="80" height="160" fill="%23f59e0b" rx="10"/></svg>',
+          sizes: '512x512',
+          type: 'image/svg+xml'
+        }
+      ]
+    };
+
+    const manifestBlob = new Blob([JSON.stringify(manifestData)], { type: 'application/json' });
+    const manifestURL = URL.createObjectURL(manifestBlob);
+    document.getElementById('manifest-placeholder').href = manifestURL;
+
+    // Service Worker
+    if ('serviceWorker' in navigator) {
+      const swCode = `
+        const CACHE_NAME = 'law-management-v1';
+        const urlsToCache = ['./', './index.html'];
+
+        self.addEventListener('install', event => {
+          event.waitUntil(
+            caches.open(CACHE_NAME).then(cache => cache.addAll(urlsToCache))
+          );
+        });
+
+        self.addEventListener('fetch', event => {
+          event.respondWith(
+            caches.match(event.request).then(response => response || fetch(event.request))
+          );
+        });
+      `;
+
+      const swBlob = new Blob([swCode], { type: 'application/javascript' });
+      const swURL = URL.createObjectURL(swBlob);
+
+      navigator.serviceWorker.register(swURL).then(() => {
+        console.log('Service Worker registered successfully');
+      }).catch(err => {
+        console.log('Service Worker registration failed:', err);
+      });
+    }
+
+    // Initialize app
+    initDB().then(() => {
+      checkAuth();
+      showToast('✅ System ready!');
+    }).catch(error => {
+      showToast('❌ Error initializing database: ' + error.message);
+      checkAuth();
+    });
+
+    // Elements SDK integration
+    if (window.elementSdk) {
+      const defaultConfig = {
+        system_title: "Nature of Suit",
+        law_firm_name: "Pakistani Law Firm"
+      };
+
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (config) => {
+          document.getElementById('systemTitle').textContent = config.system_title || defaultConfig.system_title;
+          document.getElementById('lawFirmName').textContent = config.law_firm_name || defaultConfig.law_firm_name;
+        },
+        mapToCapabilities: (config) => ({
+          recolorables: [],
+          borderables: [],
+          fontEditable: undefined,
+          fontSizeable: undefined
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ["system_title", config.system_title || defaultConfig.system_title],
+          ["law_firm_name", config.law_firm_name || defaultConfig.law_firm_name]
+        ])
+      });
+    }
+  </script>
+  <script src="/_sdk/element_sdk.js"></script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a471a6f24c79095',t:'MTc2NDEzNjE3NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
